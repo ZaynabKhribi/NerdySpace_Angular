@@ -8,6 +8,8 @@ import { MemberList } from './components/members/member-list/member-list';
 import { MemberForm } from './components/members/member-form/member-form';
 import { LoanList } from './components/loans/loan-list/loan-list';
 import { LoanForm } from './components/loans/loan-form/loan-form';
+import { CategoryList } from './components/categories/category-list/category-list';
+import { CategoryForm } from './components/categories/category-form/category-form';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'books', pathMatch: 'full' },
@@ -32,6 +34,11 @@ export const routes: Routes = [
   { path: 'loans', component: LoanList },
   { path: 'loans/new', component: LoanForm },
   { path: 'loans/edit/:id', component: LoanForm },
+
+  // Categories
+  { path: 'categories', component: CategoryList },
+  { path: 'categories/new', component: CategoryForm },
+  { path: 'categories/edit/:id', component: CategoryForm },
 
   { path: '**', redirectTo: 'books' }
 ];

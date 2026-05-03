@@ -44,8 +44,11 @@
 
           <div class="form-group mb-3">
             <label for="category" class="form-label fw-semibold">Category *</label>
-            <input id="category" formControlName="category" class="form-control"
-                   [class.is-invalid]="formBook.get('category')?.invalid && formBook.get('category')?.touched">
+            <select id="category" formControlName="category" class="form-select"
+                    [class.is-invalid]="formBook.get('category')?.invalid && formBook.get('category')?.touched">
+              <option value="" disabled>Select a category</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+            </select>
             <div class="invalid-feedback">Category is required.</div>
           </div>
 

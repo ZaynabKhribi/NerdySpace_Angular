@@ -1,0 +1,13 @@
+.color-picker {
+  width: 56px;
+  height: 42px;
+  padding: 2px 4px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+}
+
+.color-preview-label {
+  font-size: 0.9rem;
+  color: var(--lib-navy, #1a2540);
+}

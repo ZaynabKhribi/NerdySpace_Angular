@@ -23,6 +23,7 @@ exports.getAllBooks = async (req, res, next) => {
     const skip = (page - 1) * limit;
     const books = await Book.find(filter)
       .populate('author', 'name email')
+      .populate('category', 'name color description')
       .skip(skip)
       .limit(parseInt(limit))
       .sort({ dateCreated: -1 });
@@ -47,7 +48,7 @@ exports.getAllBooks = async (req, res, next) => {
 // @access  Public
 exports.getBookById = async (req, res, next) => {
   try {
-    const book = await Book.findById(req.params.id).populate('author');
+    const book = await Book.findById(req.params.id).populate('author').populate('category', 'name color description');
 
     if (!book) {
       return res.status(404).json({
@@ -130,6 +131,7 @@ exports.createBook = async (req, res, next) => {
     });
 
     const populatedBook = await book.populate('author', 'name email');
+    await populatedBook.populate('category', 'name color description');
 
     res.status(201).json({
       success: true,
@@ -195,7 +197,7 @@ exports.updateBook = async (req, res, next) => {
         dateUpdated: Date.now(),
       },
       { new: true, runValidators: true }
-    ).populate('author', 'name email');
+    ).populate('author', 'name email').populate('category', 'name color description');
 
     if (!book) {
       return res.status(404).json({

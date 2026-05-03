@@ -8,6 +8,7 @@ const authorRoutes = require('./src/api/routes/authorRoutes');
 const bookRoutes = require('./src/api/routes/bookRoutes');
 const loanRoutes = require('./src/api/routes/loanRoutes');
 const memberRoutes = require('./src/api/routes/memberRoutes');
+const categoryRoutes = require('./src/api/routes/categoryRoutes');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use('/api/authors', authorRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/loans', loanRoutes);
 app.use('/api/members', memberRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // Base route
 app.get('/', (req, res) => {

@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BookService } from '../../../services/book.service';
 import { AuthorService } from '../../../services/author.service';
+import { CategoryService } from '../../../services/category.service';
 
 @Component({
   selector: 'app-book-form',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './book-form.html',
   styleUrl: './book-form.css',
@@ -16,13 +18,16 @@ export class BookForm implements OnInit {
   isEditMode: boolean = false;
   bookId: string | null = null;
   authors: any[] = [];
+  categories: any[] = [];
 
   constructor(
     private fb: FormBuilder,
     private bookService: BookService,
     private authorService: AuthorService,
+    private categoryService: CategoryService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -38,7 +43,12 @@ export class BookForm implements OnInit {
     });
 
     this.authorService.getAuthors().subscribe(
-      (data: any) => { this.authors = data; },
+      (data: any) => { this.authors = data; this.cdr.detectChanges(); },
+      (err: any) => console.log(err)
+    );
+
+    this.categoryService.getCategories().subscribe(
+      (data: any) => { this.categories = data; this.cdr.detectChanges(); },
       (err: any) => console.log(err)
     );
 
@@ -52,11 +62,12 @@ export class BookForm implements OnInit {
             author: data.author?._id || data.author,
             isbn: data.isbn,
             publishedDate: data.publishedDate ? data.publishedDate.substring(0, 10) : '',
-            category: data.category,
+            category: data.category?._id || data.category,
             description: data.description,
             totalCopies: data.totalCopies,
             availableCopies: data.availableCopies
           });
+          this.cdr.detectChanges();
         },
         (err: any) => console.log(err)
       );
@@ -81,3 +92,4 @@ export class BookForm implements OnInit {
     }
   }
 }
+

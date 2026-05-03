@@ -32,9 +32,8 @@ const bookSchema = new mongoose.Schema(
       min: 1,
     },
     category: {
-      type: String,
-      enum: ['Fiction', 'Non-Fiction', 'Science', 'History', 'Technology', 'Other'],
-      default: 'Other',
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Category',
     },
     totalCopies: {
       type: Number,

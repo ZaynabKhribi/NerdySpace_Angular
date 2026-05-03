@@ -45,7 +45,12 @@
         <div class="lib-card-body flex-grow-1">
           <h5 class="lib-card-title">{{ book.title }}</h5>
           <p class="lib-card-subtitle">by {{ book.author?.name }}</p>
-          <p class="lib-card-subtitle">Category: {{ book.category }}</p>
+          <p class="lib-card-subtitle d-flex align-items-center gap-1">
+            <span *ngIf="book.category?.color"
+                  style="width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;"
+                  [style.background]="book.category.color"></span>
+            {{ book.category?.name || 'Uncategorized' }}
+          </p>
           <p class="lib-card-subtitle">ISBN: {{ book.isbn }}</p>
           <p class="lib-card-subtitle">Copies: {{ book.availableCopies }} / {{ book.totalCopies }}</p>
         </div>

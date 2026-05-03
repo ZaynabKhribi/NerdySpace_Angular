@@ -1,0 +1,54 @@
+<div class="page-header" style="background: linear-gradient(135deg, var(--lib-burgundy), var(--lib-gold));">
+  <div class="container">
+    <h1>🏷️ Categories</h1>
+    <p>Organize your library collection by genre and subject.</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search by name or description..."
+               [(ngModel)]="searchTerm" (input)="filterCategories()">
+      </div>
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+      <a routerLink="/categories/new" class="btn btn-lib-primary">+ Add New Category</a>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-lib" role="status"></div>
+  </div>
+
+  <div class="row g-3" *ngIf="!loading && filteredCategories.length > 0; else noCategories">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let cat of filteredCategories">
+      <div class="lib-card h-100">
+        <div class="category-color-bar" [style.background]="cat.color || '#7b2d42'"></div>
+        <div class="lib-card-body">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="category-color-dot" [style.background]="cat.color || '#7b2d42'"></div>
+            <h5 class="lib-card-title mb-0">{{ cat.name }}</h5>
+          </div>
+          <p class="lib-card-subtitle small"
+             style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+            {{ cat.description || 'No description available.' }}
+          </p>
+        </div>
+        <div class="lib-card-footer">
+          <a [routerLink]="['/categories/edit', cat._id]" class="btn btn-sm btn-outline-primary">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteCategory(cat)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noCategories>
+    <div class="text-center py-5" *ngIf="!loading">
+      <p class="text-muted fs-5">No categories found.</p>
+      <a routerLink="/categories/new" class="btn btn-lib-primary mt-2">Add Your First Category</a>
+    </div>
+  </ng-template>
+</div>
