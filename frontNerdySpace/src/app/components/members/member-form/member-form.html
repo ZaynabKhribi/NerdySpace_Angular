@@ -1,0 +1,66 @@
+<div class="page-header" style="background: linear-gradient(135deg, var(--lib-navy), #2C3E50);">
+  <div class="container">
+    <h1>{{ isEditMode ? '✏️ Edit Member' : '+ Register Member' }}</h1>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="lib-form-card">
+        <form [formGroup]="formMember" (ngSubmit)="submit()">
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label for="firstName" class="form-label fw-semibold">First Name *</label>
+              <input id="firstName" formControlName="firstName" class="form-control"
+                     [class.is-invalid]="formMember.get('firstName')?.invalid && formMember.get('firstName')?.touched">
+              <div class="invalid-feedback" *ngIf="formMember.get('firstName')?.errors?.['required']">
+                First Name is required.
+              </div>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+              <label for="lastName" class="form-label fw-semibold">Last Name *</label>
+              <input id="lastName" formControlName="lastName" class="form-control"
+                     [class.is-invalid]="formMember.get('lastName')?.invalid && formMember.get('lastName')?.touched">
+              <div class="invalid-feedback" *ngIf="formMember.get('lastName')?.errors?.['required']">
+                Last Name is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="email" class="form-label fw-semibold">Email Address *</label>
+            <input id="email" type="email" formControlName="email" class="form-control"
+                   [class.is-invalid]="formMember.get('email')?.invalid && formMember.get('email')?.touched">
+            <div class="invalid-feedback" *ngIf="formMember.get('email')?.errors?.['required']">Email is required.</div>
+            <div class="invalid-feedback" *ngIf="formMember.get('email')?.errors?.['email']">Enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+  <label class="form-label">Phone</label>
+  <input formControlName="phone" class="form-control"
+         placeholder="01234567890 (digits only, no spaces or dashes)">
+  <div class="text-danger small mt-1"
+       *ngIf="formMember.get('phone')?.invalid && formMember.get('phone')?.touched">
+    Phone must be 10 to 15 digits only (no spaces, no +, no dashes)
+  </div>
+</div>
+
+          <div class="form-group mb-3">
+            <label for="membershipDate" class="form-label fw-semibold">Membership Date</label>
+            <input id="membershipDate" type="date" formControlName="membershipDate" class="form-control">
+          </div>
+
+          <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+            <a routerLink="/members" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-lib-primary" [disabled]="formMember.invalid">
+              {{ isEditMode ? 'Update Member' : 'Register Member' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

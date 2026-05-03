@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --lib-burgundy: #601A24;
+  --lib-gold: #C5A059;
+  --lib-navy: #1B2A49;
+  --lib-cream: #F9F6F0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--lib-cream);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.lib-navbar {
+  background: linear-gradient(135deg, var(--lib-navy), var(--lib-burgundy)) !important;
+  padding: 0.75rem 0;
+}
+
+.lib-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+}
+
+.lib-brand-icon {
+  font-size: 1.5rem;
+  margin-right: 0.4rem;
+}
+
+.navbar-nav .btn-outline-light {
+  border-radius: 20px;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.navbar-nav .btn-outline-light:hover,
+.navbar-nav .btn-outline-light.active {
+  background-color: var(--lib-gold);
+  border-color: var(--lib-gold);
+  color: white !important;
+}
+
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg, var(--lib-navy), var(--lib-burgundy));
+  color: white;
+  padding: 2.5rem 0;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.page-header p {
+  opacity: 0.75;
+  margin-bottom: 0;
+}
+
+/* Cards (Book grid) */
+.lib-card {
+  background: white;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.lib-card-header {
+  padding: 0.75rem 1rem 0;
+}
+
+.lib-card-body {
+  padding: 0.75rem 1rem;
+  flex: 1;
+}
+
+.lib-card-title {
+  color: var(--lib-navy);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.lib-card-subtitle {
+  color: #666;
+  font-size: 0.875rem;
+  margin-bottom: 0.2rem;
+}
+
+.lib-card-footer {
+  padding: 0.75rem 1rem 1rem;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+/* Avatar */
+.lib-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lib-navy), var(--lib-burgundy));
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lib-avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lib-navy), var(--lib-burgundy));
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Form card */
+.lib-form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.lib-detail-title {
+  color: var(--lib-navy);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+}
+
+/* Buttons */
+.btn-lib-primary {
+  background-color: var(--lib-burgundy);
+  border-color: var(--lib-burgundy);
+  color: white;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-lib-primary:hover:not(:disabled) {
+  background-color: #4a141b;
+  border-color: #4a141b;
+  color: white;
+  transform: scale(1.02);
+}
+
+.btn-lib-primary:disabled {
+  opacity: 0.6;
+  color: white;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lib-gold);
+  box-shadow: 0 0 0 0.25rem rgba(197,160,89,0.25);
+}
+
+/* Table */
+.lib-table-card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.lib-table-head th {
+  background-color: var(--lib-navy);
+  color: white;
+  font-weight: 500;
+  border: none;
+  padding: 0.9rem 1rem;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(197,160,89,0.06);
+}
+
+/* Input group */
+.input-group .form-control:focus {
+  z-index: 1;
+}

@@ -1,0 +1,60 @@
+<div class="page-header" style="background: linear-gradient(135deg, var(--lib-navy), #2C3E50);">
+  <div class="container">
+    <h1>👥 Library Members</h1>
+    <p>Manage the community of readers.</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search by name or email..."
+               [(ngModel)]="searchTerm" (input)="filterMembers()">
+      </div>
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+      <a routerLink="/members/new" class="btn btn-lib-primary">+ Register Member</a>
+    </div>
+  </div>
+
+  <div class="card lib-table-card" *ngIf="filteredMembers.length > 0; else noMembers">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="lib-table-head">
+          <tr>
+            <th>Member</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Joined</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of filteredMembers">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="lib-avatar-sm">{{ member.firstName?.charAt(0) }}{{ member.lastName?.charAt(0) }}</div>
+                <strong>{{ member.firstName }} {{ member.lastName }}</strong>
+              </div>
+            </td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.phone || '—' }}</td>
+            <td>{{ member.membershipDate | date:'mediumDate' }}</td>
+            <td class="text-end">
+              <a [routerLink]="['/members/edit', member._id]" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteMember(member)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #noMembers>
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">No members found.</p>
+    </div>
+  </ng-template>
+</div>

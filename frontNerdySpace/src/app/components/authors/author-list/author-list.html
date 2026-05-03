@@ -1,0 +1,47 @@
+<div class="page-header" style="background: linear-gradient(135deg, var(--lib-burgundy), var(--lib-gold));">
+  <div class="container">
+    <h1>✍️ Authors</h1>
+    <p>The brilliant minds behind our collection.</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search by name or email..."
+               [(ngModel)]="searchTerm" (input)="filterAuthors()">
+      </div>
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+      <a routerLink="/authors/new" class="btn btn-lib-primary">+ Add New Author</a>
+    </div>
+  </div>
+
+  <div class="row g-3" *ngIf="filteredAuthors.length > 0; else noAuthors">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let author of filteredAuthors">
+      <div class="lib-card h-100 text-center pt-4">
+        <div class="lib-card-body">
+          <div class="lib-avatar">{{ author.name?.charAt(0) }}</div>
+          <h5 class="lib-card-title mt-3">{{ author.name }}</h5>
+          <p class="lib-card-subtitle"><i class="bi bi-envelope me-1"></i>{{ author.email }}</p>
+          <p class="small text-secondary px-3"
+             style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+            {{ author.biography || 'No biography available.' }}
+          </p>
+        </div>
+        <div class="lib-card-footer">
+          <a [routerLink]="['/authors/edit', author._id]" class="btn btn-sm btn-outline-primary">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteAuthor(author)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noAuthors>
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">No authors found.</p>
+    </div>
+  </ng-template>
+</div>

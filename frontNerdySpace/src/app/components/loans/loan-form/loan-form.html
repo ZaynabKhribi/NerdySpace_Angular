@@ -1,0 +1,83 @@
+<div class="page-header" style="background: linear-gradient(135deg, var(--lib-gold), #8B6508);">
+  <div class="container">
+    <h1>{{ isEditMode ? '✏️ Edit Loan' : '+ Issue New Loan' }}</h1>
+    <p>{{ isEditMode ? 'Update loan details.' : 'Lend a book to a registered member.' }}</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="lib-form-card">
+        <form [formGroup]="formLoan" (ngSubmit)="submit()">
+
+          <div class="form-group mb-3">
+            <label for="book" class="form-label fw-semibold">Select Book *</label>
+            <select id="book" formControlName="book" class="form-select"
+                    [class.is-invalid]="formLoan.get('book')?.invalid && formLoan.get('book')?.touched">
+              <option value="" disabled>Choose a book...</option>
+              <option *ngFor="let book of books" [value]="book._id">
+                {{ book.title }} ({{ book.copiesAvailable }} available)
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formLoan.get('book')?.errors?.['required']">
+              Book is required.
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="member" class="form-label fw-semibold">Select Member *</label>
+            <select id="member" formControlName="member" class="form-select"
+                    [class.is-invalid]="formLoan.get('member')?.invalid && formLoan.get('member')?.touched">
+              <option value="" disabled>Choose a member...</option>
+              <option *ngFor="let member of members" [value]="member._id">
+                {{ member.firstName }} {{ member.lastName }} ({{ member.email }})
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formLoan.get('member')?.errors?.['required']">
+              Member is required.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label for="loanDate" class="form-label fw-semibold">Loan Date *</label>
+              <input id="loanDate" type="date" formControlName="loanDate" class="form-control"
+                     [class.is-invalid]="formLoan.get('loanDate')?.invalid && formLoan.get('loanDate')?.touched">
+              <div class="invalid-feedback">Loan Date is required.</div>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+              <label for="dueDate" class="form-label fw-semibold">Due Date *</label>
+              <input id="dueDate" type="date" formControlName="dueDate" class="form-control"
+                     [class.is-invalid]="formLoan.get('dueDate')?.invalid && formLoan.get('dueDate')?.touched">
+              <div class="invalid-feedback">Due Date is required.</div>
+            </div>
+          </div>
+
+          <div class="row" *ngIf="isEditMode">
+            <div class="col-md-6 form-group mb-3">
+              <label for="status" class="form-label fw-semibold">Status</label>
+              <select id="status" formControlName="status" class="form-select">
+                <option value="active">Active</option>
+                <option value="returned">Returned</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+              <label for="returnDate" class="form-label fw-semibold">Return Date</label>
+              <input id="returnDate" type="date" formControlName="returnDate" class="form-control">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+            <a routerLink="/loans" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-lib-primary" [disabled]="formLoan.invalid">
+              {{ isEditMode ? 'Update Loan' : 'Issue Loan' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="page-header">
+  <div class="container">
+    <h1>{{ isEditMode ? '✏️ Edit Book' : '+ Add New Book' }}</h1>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="lib-form-card">
+        <form [formGroup]="formBook" (ngSubmit)="submit()">
+
+          <div class="form-group mb-3">
+            <label for="title" class="form-label fw-semibold">Book Title *</label>
+            <input id="title" formControlName="title" class="form-control"
+                   [class.is-invalid]="formBook.get('title')?.invalid && formBook.get('title')?.touched">
+            <div class="invalid-feedback">Title is required.</div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="author" class="form-label fw-semibold">Author *</label>
+            <select id="author" formControlName="author" class="form-select"
+                    [class.is-invalid]="formBook.get('author')?.invalid && formBook.get('author')?.touched">
+              <option value="" disabled>Select an author</option>
+              <option *ngFor="let author of authors" [value]="author._id">{{ author.name }}</option>
+            </select>
+            <div class="invalid-feedback">Author is required.</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label for="isbn" class="form-label fw-semibold">ISBN *</label>
+              <input id="isbn" formControlName="isbn" class="form-control"
+                     [class.is-invalid]="formBook.get('isbn')?.invalid && formBook.get('isbn')?.touched">
+              <div class="invalid-feedback">ISBN is required.</div>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+              <label for="publishedDate" class="form-label fw-semibold">Published Date *</label>
+              <input id="publishedDate" type="date" formControlName="publishedDate" class="form-control"
+                     [class.is-invalid]="formBook.get('publishedDate')?.invalid && formBook.get('publishedDate')?.touched">
+              <div class="invalid-feedback">Published Date is required.</div>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="category" class="form-label fw-semibold">Category *</label>
+            <input id="category" formControlName="category" class="form-control"
+                   [class.is-invalid]="formBook.get('category')?.invalid && formBook.get('category')?.touched">
+            <div class="invalid-feedback">Category is required.</div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="description" class="form-label fw-semibold">Description</label>
+            <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label for="totalCopies" class="form-label fw-semibold">Total Copies *</label>
+              <input id="totalCopies" type="number" formControlName="totalCopies" class="form-control" min="1"
+                     [class.is-invalid]="formBook.get('totalCopies')?.invalid && formBook.get('totalCopies')?.touched">
+              <div class="invalid-feedback">Total copies required.</div>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+              <label for="availableCopies" class="form-label fw-semibold">Available Copies *</label>
+              <input id="availableCopies" type="number" formControlName="availableCopies" class="form-control" min="0"
+                     [class.is-invalid]="formBook.get('availableCopies')?.invalid && formBook.get('availableCopies')?.touched">
+              <div class="invalid-feedback">Available copies required.</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+            <a routerLink="/books" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-lib-primary" [disabled]="formBook.invalid">
+              {{ isEditMode ? 'Update Book' : 'Save Book' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

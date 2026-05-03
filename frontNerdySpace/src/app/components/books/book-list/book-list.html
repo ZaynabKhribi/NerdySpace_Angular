@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div class="container">
+    <h1>📖 Library Collection</h1>
+    <p>Discover, explore, and manage books in the library.</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search by title or category..."
+               [(ngModel)]="searchTerm" (input)="filterBooks()">
+      </div>
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+      <a routerLink="/books/new" class="btn btn-lib-primary">+ Add New Book</a>
+    </div>
+  </div>
+
+  <div class="row g-3" *ngIf="filteredBooks.length > 0; else noBooks">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let book of filteredBooks">
+      <div class="lib-card h-100 d-flex flex-column">
+
+        <!-- ✅ Cover Image -->
+        <div style="height: 260px; overflow: hidden; border-radius: 12px 12px 0 0; background: #f0ebe3;">
+          <img
+            [src]="book.coverImage || 'https://covers.openlibrary.org/b/isbn/' + book.isbn + '-L.jpg'"
+            [alt]="book.title"
+            style="width: 100%; height: 100%; object-fit: cover;"
+            (error)="onImageError($event)"
+          >
+        </div>
+
+        <div class="lib-card-header">
+          <span class="badge"
+                [class.bg-success]="book.availableCopies > 0"
+                [class.bg-danger]="book.availableCopies === 0">
+            {{ book.availableCopies > 0 ? 'Available' : 'Unavailable' }}
+          </span>
+          <small class="text-muted float-end">{{ book.publishedDate | date:'yyyy' }}</small>
+        </div>
+
+        <div class="lib-card-body flex-grow-1">
+          <h5 class="lib-card-title">{{ book.title }}</h5>
+          <p class="lib-card-subtitle">by {{ book.author?.name }}</p>
+          <p class="lib-card-subtitle">Category: {{ book.category }}</p>
+          <p class="lib-card-subtitle">ISBN: {{ book.isbn }}</p>
+          <p class="lib-card-subtitle">Copies: {{ book.availableCopies }} / {{ book.totalCopies }}</p>
+        </div>
+
+        <div class="lib-card-footer">
+          <a [routerLink]="['/books', book._id]" class="btn btn-sm btn-outline-info">View</a>
+          <a [routerLink]="['/books/edit', book._id]" class="btn btn-sm btn-outline-primary">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteBook(book)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noBooks>
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">No books found.</p>
+    </div>
+  </ng-template>
+</div>

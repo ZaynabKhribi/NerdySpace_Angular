@@ -1,0 +1,55 @@
+<div class="page-header">
+  <div class="container">
+    <h1>📖 Book Details</h1>
+  </div>
+</div>
+
+<div class="container mt-4" *ngIf="book; else notFound">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="lib-form-card">
+        <h2 class="lib-detail-title">{{ book.title }}</h2>
+        <p class="text-muted fst-italic mb-4">by {{ book.author?.name }}</p>
+        <div class="row">
+          <div class="col-sm-6 mb-3">
+            <p class="text-muted small mb-1 text-uppercase fw-bold">ISBN</p>
+            <p class="fs-5">{{ book.isbn }}</p>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <p class="text-muted small mb-1 text-uppercase fw-bold">Published</p>
+            <p class="fs-5">{{ book.publishedDate | date:'mediumDate' }}</p>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <p class="text-muted small mb-1 text-uppercase fw-bold">Category</p>
+            <p class="fs-5"><span class="badge bg-secondary">{{ book.category }}</span></p>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <p class="text-muted small mb-1 text-uppercase fw-bold">Copies</p>
+            <p class="fs-5">
+              <span class="badge" [class.bg-success]="book.availableCopies > 0"
+                                  [class.bg-danger]="book.availableCopies === 0">
+                {{ book.availableCopies }} / {{ book.totalCopies }} available
+              </span>
+            </p>
+          </div>
+        </div>
+        <div *ngIf="book.description" class="mb-3">
+          <p class="text-muted small mb-1 text-uppercase fw-bold">Description</p>
+          <p>{{ book.description }}</p>
+        </div>
+        <hr>
+        <div class="d-flex gap-3 mt-3">
+          <a routerLink="/books" class="btn btn-outline-secondary">← Back to List</a>
+          <a [routerLink]="['/books/edit', book._id]" class="btn btn-lib-primary">Edit Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="container mt-5 text-center">
+    <p class="text-muted fs-5">Book not found.</p>
+    <a routerLink="/books" class="btn btn-lib-primary">Back to Collection</a>
+  </div>
+</ng-template>
