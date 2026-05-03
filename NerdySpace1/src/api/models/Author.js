@@ -27,5 +27,5 @@ const authorSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-j
+
 module.exports = mongoose.model('Author', authorSchema);

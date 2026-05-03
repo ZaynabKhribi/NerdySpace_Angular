@@ -52,7 +52,7 @@ const bookSchema = new mongoose.Schema(
       default: 'English',
     },
     coverImage: {
-      type: String, // URL or base64
+      type: String, 
     },
     rating: {
       type: Number,
