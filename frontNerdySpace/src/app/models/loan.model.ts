@@ -1,7 +1,7 @@
 export interface Loan {
   _id?: string;
-  book: string | any; // Book ID or populated Book object
-  member: string | any; // Member ID or populated Member object
+  book: string | any;
+  member: string | any; 
   loanDate: string | Date;
   dueDate: string | Date;
   returnDate?: string | Date;

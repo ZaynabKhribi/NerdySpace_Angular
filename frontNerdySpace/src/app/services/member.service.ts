@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Member } from '../models/member.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MemberService {
-  private apiUrl = 'http://localhost:3000/api/members';
+  private apiUrl = `${environment.apiUrl}/api/members`;
 
   constructor(private http: HttpClient) { }
 

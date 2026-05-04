@@ -18,7 +18,7 @@ export class BookList implements OnInit {
 
 constructor(
     private bookService: BookService,
-    private cdr: ChangeDetectorRef  // ✅ add this
+    private cdr: ChangeDetectorRef
   ) {}
   ngOnInit(): void {
     this.loadBooks();
@@ -28,12 +28,12 @@ constructor(
   this.loading = true;
   this.bookService.getBooks().subscribe(
     (data: any) => {
-      console.log('DATA RECEIVED:', data);        // ← what is this?
-      console.log('IS ARRAY:', Array.isArray(data)); // ← is it an array?
+      console.log('DATA RECEIVED:', data);
+      console.log('IS ARRAY:', Array.isArray(data));
       this.books = data;
       this.filteredBooks = [...data];
       this.loading = false;
-      this.cdr.detectChanges(); // ✅ trigger change detection
+      this.cdr.detectChanges();
     },
     (err: any) => {
       console.log(err);
@@ -43,13 +43,16 @@ constructor(
 }
 
   filterBooks(): void {
-    const term = this.searchTerm.toLowerCase();
-    this.filteredBooks = this.books.filter(book =>
-      book.title.toLowerCase().includes(term) ||
-      (book.category && book.category.toLowerCase().includes(term)) ||
-      (book.author?.name && book.author.name.toLowerCase().includes(term))
-    );
-  }
+  const term = this.searchTerm.toLowerCase();
+
+  this.filteredBooks = this.books.filter(book =>
+    (book.title?.toLowerCase().includes(term)) ||
+
+    (book.category?.name?.toLowerCase().includes(term)) ||
+
+    (book.author?.name?.toLowerCase().includes(term))
+  );
+}
 
   deleteBook(book: any): void {
     if (confirm('Are you sure you want to delete this book?')) {
@@ -64,7 +67,7 @@ constructor(
     }
   }
   onImageError(event: any): void {
-  // fallback to a nice placeholder if both coverImage and Open Library fail
+  
   event.target.src = 'https://placehold.co/200x300?text=No+Cover';
 }
 }

@@ -23,10 +23,9 @@
     <div class="col-12 col-md-6 col-lg-4" *ngFor="let book of filteredBooks">
       <div class="lib-card h-100 d-flex flex-column">
 
-        <!-- ✅ Cover Image -->
         <div style="height: 260px; overflow: hidden; border-radius: 12px 12px 0 0; background: #f0ebe3;">
           <img
-            [src]="book.coverImage || 'https://covers.openlibrary.org/b/isbn/' + book.isbn + '-L.jpg'"
+            [src]=" 'https://covers.openlibrary.org/b/isbn/' + book.isbn + '-L.jpg'"
             [alt]="book.title"
             style="width: 100%; height: 100%; object-fit: cover;"
             (error)="onImageError($event)"

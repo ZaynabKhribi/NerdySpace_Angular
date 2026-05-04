@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Author } from '../models/author.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthorService {
-  private apiUrl = 'http://localhost:3000/api/authors';
+  private apiUrl = `${environment.apiUrl}/api/authors`;
 
   constructor(private http: HttpClient) { }
 
